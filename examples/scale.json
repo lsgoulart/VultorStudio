@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "operation": "scale_about_anchor",
+  "target": "VS_Prop",
+  "anchor": "VS_Grip",
+  "factor": 0.9,
+  "axisForMeasurement": "world_z",
+  "originalHeightMm": 160,
+  "allowedRatioError": 0.01,
+  "allowedGripErrorMm": 2,
+  "protected": [
+    "other_objects",
+    "pose",
+    "lights",
+    "camera",
+    "materials",
+    "topology",
+    "uv"
+  ],
+  "source": "evidence/source.blend",
+  "negativeControl": {
+    "worldTranslationMm": [
+      8,
+      0,
+      0
+    ],
+    "expected": "fail"
+  }
+}

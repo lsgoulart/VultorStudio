@@ -1,0 +1,12 @@
+# Dependências e saídas de build: voltam com `npm ci` e `npm run build:release` dentro de app/.
+node_modules/
+app/dist/
+app/src-tauri/target/
+test-results*/
+__pycache__/
+
+# Ficam só no computador de origem, por decisão do diretor: evidências da execução e material visual do kit.
+reports/runs/
+prototype/
+design/
+evidence/

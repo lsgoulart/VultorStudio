@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "projectId": "demo-gnome",
+  "assetId": "sling-bram",
+  "conceptRevision": "concept-001",
+  "approval": {
+    "actor": "test-director",
+    "scope": "fixture-only",
+    "approvedAt": "2026-12-22T02:00:00Z"
+  },
+  "source": {
+    "type": "prototype-example",
+    "path": "prototype/sling.webp",
+    "sha256": "161040e78021582b0a1b122c9dd8fccc406b9f21ee85ed585c0f318187f6a9d2",
+    "prompt": null,
+    "rights": "Local UI test only",
+    "provider": null,
+    "seed": null
+  },
+  "recipe": "slingshot.v1",
+  "view": "synthetic-front",
+  "annotationFrame": {
+    "width": 1000,
+    "height": 1000,
+    "units": "normalized",
+    "origin": "top-left",
+    "synthetic": true
+  },
+  "points": {
+    "top": [
+      0.5,
+      0.1
+    ],
+    "bottom": [
+      0.5,
+      0.9
+    ],
+    "leftTip": [
+      0.245,
+      0.15
+    ],
+    "rightTip": [
+      0.755,
+      0.15
+    ],
+    "fork": [
+      0.5,
+      0.55
+    ],
+    "grip": [
+      0.5,
+      0.7
+    ]
+  },
+  "heightMm": 160,
+  "materials": {
+    "wood": "#99542D",
+    "leather": "#673721",
+    "metal": "#B78648",
+    "gem": "#28A47A",
+    "band": "#E3CBAB"
+  },
+  "inferred": {
+    "gripRadiusMm": 9,
+    "pouchDepthMm": 7
+  },
+  "preserve": [
+    "broad Y",
+    "leather wrap",
+    "green stone"
+  ],
+  "budget": {
+    "triangles": 5000,
+    "slots": 5
+  },
+  "limits": {
+    "heightErrorMm": 1,
+    "anchorErrorMm": 2,
+    "spanErrorMm": 2
+  },
+  "notes": "Coordenadas de teste em quadro virtual, não extraídas da arte ilustrativa. Não representam autorização de produção."
+}

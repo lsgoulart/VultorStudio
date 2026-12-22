@@ -1,0 +1,55 @@
+[package]
+name = "vultorstudio"
+version = "0.1.0"
+description = "VultorStudio - estudio local de direcao de arte e modelagem 3D"
+authors = ["VultorStudio"]
+edition = "2024"
+license = "UNLICENSED"
+publish = false
+
+[lib]
+# O sufixo `_lib` evita conflito de nome com o binario no Windows.
+name = "vultorstudio_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+default = []
+# Estimulos de teste (deslocar apoio, mutar material, matar worker). Nunca ligar na build de uso.
+fault-injection = []
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+# `float_roundtrip`: todo número gravado como texto volta idêntico. Os hashes de regras e de fichas dependem disso.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
+reqwest = { version = "0.13", default-features = false, features = ["blocking", "json"] }
+sha2 = "0.11"
+hex = "0.4"
+uuid = { version = "1", features = ["v4"] }
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "std", "registry"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+base64 = "0.23.1"
+
+[target.'cfg(windows)'.dependencies]
+win32job = "2"
+
+[dev-dependencies]
+tempfile = "3"
+# Os testes de integração ligam os estímulos de falha. A build de uso nunca liga este recurso.
+vultorstudio = { path = ".", features = ["fault-injection"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 1

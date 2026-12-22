@@ -1,0 +1,45 @@
+{
+  "name": "Estilingue de exemplo",
+  "description": "Estilingue procedural de 160 mm com o apoio na pega, um gabarito de mão e um manequim de teste ao lado. Serve para experimentar um ajuste de escala sem tocar em arte real.",
+  "origin": "Exemplo procedural do VultorStudio, gerado por script próprio",
+  "license": "Uso livre local para teste do aplicativo",
+  "blender": "5.2.1 LTS",
+  "sha256": "56f6233574d8bf5ea50d5080ac075d04819d4d95dffd102ed19310658bc0cc41",
+  "target": "VS_Prop",
+  "anchor": "VS_Grip",
+  "heightMm": 160,
+  "objects": [
+    {
+      "name": "VS_Bram_Standin",
+      "type": "MESH"
+    },
+    {
+      "name": "VS_Camera",
+      "type": "CAMERA"
+    },
+    {
+      "name": "VS_Fill",
+      "type": "LIGHT"
+    },
+    {
+      "name": "VS_Grip",
+      "type": "EMPTY"
+    },
+    {
+      "name": "VS_Hand_Template",
+      "type": "MESH"
+    },
+    {
+      "name": "VS_Key",
+      "type": "LIGHT"
+    },
+    {
+      "name": "VS_Prop",
+      "type": "MESH"
+    },
+    {
+      "name": "VS_Rim",
+      "type": "LIGHT"
+    }
+  ]
+}

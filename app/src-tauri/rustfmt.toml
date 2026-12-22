@@ -1,0 +1,3 @@
+# Estilo em uso no projeto: linhas largas e construções curtas numa linha só.
+max_width = 240
+use_small_heuristics = "Max"

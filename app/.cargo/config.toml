@@ -1,0 +1,4 @@
+# Cada teste de integração pode abrir um Blender. Sem este limite, `cargo test` abriria um por núcleo
+# da máquina e os testes sensíveis a tempo ficariam instáveis. Defina RUST_TEST_THREADS para mudar.
+[env]
+RUST_TEST_THREADS = { value = "3", force = false }
