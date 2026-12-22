@@ -5,8 +5,14 @@ app/src-tauri/target/
 test-results*/
 __pycache__/
 
-# Ficam só no computador de origem, por decisão do diretor: evidências da execução e material visual do kit.
-reports/runs/
-prototype/
+# Ficam só no computador de origem, por decisão do diretor: a evidência das execuções, o PDF de design,
+# as provas do kit e o atalho que abria a sessão do MVP 1.
+reports/runs/*
 design/
 evidence/
+/INICIAR.cmd
+
+# Exceção dentro da evidência: os scripts e modelos que montam e conferem o relatório de entrega.
+!reports/runs/20261222-a/
+reports/runs/20261222-a/*
+!reports/runs/20261222-a/gerador/

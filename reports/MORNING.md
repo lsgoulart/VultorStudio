@@ -1,8 +1,8 @@
 # MORNING • relatório de entrega
 
-Fechado em 22/12/2026, 15:49. Evidência em `reports/runs/20261222-a/` (índice em `RUN.md`, hashes em `SHA256SUMS.txt`). Retomada: `reports/STATE.md`.
+Fechado em 22/12/2026, 16:40. Evidência em `reports/runs/20261222-a/` (índice em `RUN.md`, hashes em `SHA256SUMS.txt`). Retomada: `reports/STATE.md`.
 
-No repositório Git (`github.com/lsgoulart/VultorStudio`) entram só o código-fonte e os documentos. A pasta de evidência, o protótipo, o PDF de design, as provas do kit, o executável e o instalador ficam no computador onde a entrega foi fechada: num clone, os caminhos de `reports/runs/` e de `target/` citados aqui só existem depois de rodar a build e os portões (ver `reports/STATE.md`, “Repositório Git”).
+No repositório Git (`github.com/lsgoulart/VultorStudio`) entram o código-fonte, os documentos, o protótipo e os scripts que montam este relatório. A pasta de evidência, o PDF de design, as provas do kit, o executável e o instalador ficam no computador onde a entrega foi fechada: num clone, os caminhos de `reports/runs/` e de `target/` citados aqui só existem depois de rodar a build e os portões (ver `README.md` e `reports/STATE.md`, “Repositório Git”).
 
 ## Resultado geral
 
@@ -98,7 +98,9 @@ Rodada final, no código que gerou a build acima. Registros em `reports/runs/202
 | `node scripts/native-smoke.mjs --stage --u04` | 45 de 45 passos; diário sem linha de erro | `../native/smoke-final-03.log` |
 | `node scripts/audit-bundle.mjs … --log … --positive-control …` | nenhum achado; 7694 bytes, sem os 10 textos privados procurados | `../native/audit-final-03.json` |
 | `node reports/runs/20261222-a/gerador/primeira_abertura.mjs app <pasta nova>` (na raiz do kit; pasta de dados padrão) | lista de projetos vazia, diário sem erro; o que a abertura criou foi apagado em seguida | `../native/primeira-abertura-pasta-padrao.log` |
-| `bash reports/runs/20261222-a/gerador/exportacao_git.sh …` (na raiz do kit; `git archive` do que vai para o repositório, sem `.git` nem arquivo ignorado) | 275 arquivos, idênticos aos da pasta de trabalho; `npm ci`, lint, tipos, 205 testes de unidade, build e `cargo check --locked --all-targets` do zero com saída 0 | `repo-01-exportacao-git.log` |
+| `bash reports/runs/20261222-a/gerador/exportacao_git.sh …` (na raiz do kit; `git archive` do que vai para o repositório, sem `.git` nem arquivo ignorado) | 310 arquivos, idênticos aos da pasta de trabalho; `npm ci`, lint, tipos, 205 testes de unidade, 122 de tela, build e `cargo check --locked --all-targets` do zero com saída 0 | `repo-01-exportacao-git.log` |
+| `npm run build:release` (em `app/` dessa mesma exportação) | executável e instalador montados do zero; auditoria do pacote sem achados | `repo-04-build-na-exportacao.log` |
+| `node scripts/native-smoke.mjs --stage --u04` (no executável montado nessa exportação) | 45 de 45 passos | `repo-05-ensaio-na-exportacao.log` |
 | `python -I reports/runs/20261222-a/gerador/conferir_instalador.py …` (na raiz do kit; lê o instalador sem executar) | 12 de 12 recursos idênticos aos da build; executável de dentro difere em 3 bytes (marca do tipo de pacote) | `../native/instalador-conteudo-final-03.json` |
 
 Skips: nenhum teste pulado. O único “ignored” do `cargo test` é `d04_app_process`: não é teste, é o corpo do processo que os testes de queda iniciam e matam (o executor de integração o conta à parte). Passagens anteriores desta rodada, substituídas por correções, ficaram guardadas com nome próprio: `final-03a-integration-primeira-passagem.log`, `final-03c-integration-segunda-passagem.log`, `final-13a-contracts-primeira-passagem.log`, `native/smoke-final-01-achado-u04/` e `native/smoke-final-02-antes-do-d050/`.
