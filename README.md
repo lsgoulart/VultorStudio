@@ -139,8 +139,8 @@ A evidência de cada execução vai para uma pasta nova em `reports/runs/<id>/`,
 | `reports/runs/`, fora a pasta `gerador/` | evidência da execução: 355 MB, com caminhos da máquina de origem | os caminhos `reports/runs/20261222-a/…` citados nos relatórios só existem na origem |
 | `design/VultorStudio-Experiencia.pdf` | plano de experiência original | o link dele em `START_HERE.md` não abre; o conteúdo de planejamento está em texto no ROADMAP |
 | `evidence/` | provas do kit | `tools/verify_pack.py` e `tests/comfy_contract.py` não rodam; o aplicativo e os testes dele não dependem dessa pasta |
-| `INICIAR.cmd` | atalho que abria a sessão do MVP 1 | nenhum |
+| `INICIAR.cmd` | atalho que abria a sessão do MVP 1 | nenhum no aplicativo; `tools/verify_pack.py` também procura por ele |
 
-Para levar também o que fica de fora, copie à mão `reports/runs/20261222-a/`, `design/` e `evidence/` para as mesmas posições dentro do clone. O Git continua ignorando essas pastas.
+Para levar também o que fica de fora, copie à mão `reports/runs/20261222-a/`, `design/`, `evidence/` e `INICIAR.cmd` para as mesmas posições dentro do clone. O Git continua ignorando tudo isso. Com `design/`, `evidence/` e `INICIAR.cmd` no lugar, `python -I tools/verify_pack.py` volta a passar (conferido num clone).
 
 O repositório não converte fim de linha (`.gitattributes` com `* -text`), porque `MANIFEST.sha256` fixa os bytes dos arquivos do kit.
